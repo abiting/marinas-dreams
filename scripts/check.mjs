@@ -796,12 +796,18 @@ assert.ok(!fs.readFileSync('assets/main.js', 'utf8').includes('Link copied'));
 if (origin === 'https://10e.org' && !basePath) {
   const legacy = JSON.parse(fs.readFileSync('src/legacy-301-urls.json', 'utf8'));
   assert.equal(legacy.version, 1);
-  assert.equal(legacy.ruleCount, 52);
-  assert.equal(legacy.entries.length, 93);
-  assert.equal(new Set(legacy.entries.map(entry => entry.path)).size, 93);
+  assert.equal(legacy.ruleCount, 54);
+  assert.equal(legacy.entries.length, 95);
+  assert.equal(new Set(legacy.entries.map(entry => entry.path)).size, 95);
   const requestedLegacyRedirect = legacy.entries.find(entry => entry.path === '/mt2/archives/200911/240209.php');
   assert.equal(requestedLegacyRedirect?.target, 'https://abiurl.me/eRSkfX');
   assert.equal(requestedLegacyRedirect?.basis, 'Cloudflare enabled 301 rule');
+  const requestedMarch2005Redirect = legacy.entries.find(entry => entry.path === '/mt/archives/200503/050219.php');
+  assert.equal(requestedMarch2005Redirect?.target, 'https://abiurl.me/TDjwXe');
+  assert.equal(requestedMarch2005Redirect?.basis, 'Cloudflare enabled 301 rule');
+  const requestedMt2RootRedirect = legacy.entries.find(entry => entry.path === '/mt2/');
+  assert.equal(requestedMt2RootRedirect?.target, 'https://abiurl.me/i2fl61');
+  assert.equal(requestedMt2RootRedirect?.basis, 'Cloudflare enabled 301 rule');
   assert.deepEqual(legacy.verifiedProtocols, ['http', 'https']);
   assert.ok(!Number.isNaN(Date.parse(legacy.verifiedAt)));
   const legacyIndex = fs.readFileSync('dist/legacy-301-sitemap.xml', 'utf8');
@@ -822,6 +828,6 @@ if (origin === 'https://10e.org' && !basePath) {
   }
   assert.ok(!manifest.routes.some(route => route.path.includes('legacy-301-sitemap')), 'Sitemaps are documents, not content routes');
   assert.ok(!fs.readFileSync('dist/robots.txt', 'utf8').includes('legacy-301-sitemap'));
-  console.log('PASS separate legacy 301 sitemap index / 93 HTTP URLs / 93 HTTPS URLs; canonical sitemap unchanged');
+  console.log('PASS separate legacy 301 sitemap index / 95 HTTP URLs / 95 HTTPS URLs; canonical sitemap unchanged');
 }
 console.log(`PASS ${content.reviews.length} Japanese reviews / ${content.reviews.length * 6} paragraphs, ${content.reviews.length + 3} routes, including the Japanese anime and researched European film collections, earlier series, article-end banner, SEO and shared author.`);

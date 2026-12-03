@@ -460,3 +460,11 @@ Cloudflare操作 `4de45d2fdfbb481b8867c293c3323a7d` completed，新item `f2e9261
 
 因既有舊址sitemap維護規範要求新增規則時同步更新，快照由51條active mapping／92路徑更新為52條／93路徑；HTTP與HTTPS各93筆，186個非跟隨GET全數301。正式文章canonical sitemap保持161筆，robots未加入舊址sitemap。新快照建置與`npm run check`通過；正式站部署驗收結果見下。
 正式部署commit `aec535ceab22feeb3884d349986570f38e5e274f` 的GitHub Pages run [47017064688](https://github.com/abiting/marinas-dreams/actions/runs/47017064688) success。正式 sitemap index與HTTP／HTTPS子圖均回200；兩份子圖各含93個URL並與本地建置逐byte一致。正式canonical sitemap仍161筆，且與部署前SHA-256相同；`robots.txt`仍只引用正式sitemap，內容hash亦與部署前相同。GSC未代為提交。
+
+
+## 兩條使用者指定舊網址精確301與舊址 sitemap 更新（2026-12-03）
+僅依使用者明確指定新增兩條scheme-less exact Bulk Redirect 301：`10e.org/mt/archives/200503/050219.php` → `https://abiurl.me/TDjwXe`，以及後續指定的 `10e.org/mt2/` → `https://abiurl.me/i2fl61`。兩者均設定 `include_subdomains:false`、`subpath_matching:false`、`preserve_query_string:false`、`preserve_path_suffix:false`，只匹配精確來源，不將 `/mt2/` 下其他未指定路徑擴大轉址。
+
+Cloudflare operations `e6634bd2505345e7bba740764890b647` 與 `fa28f910588941d1bac28130440f3e3d` 均 completed；items 為 `d513d9cc7fb5479c9a77bc46e06de689` 與 `8c98d0b16703448582db8d0d4925d69e`。既有list從42增至44項；讀回兩項設定正確，Cloudflare OAuth仍authenticated，未登出或撤銷。兩個來源在HTTP／HTTPS以及帶 `?probe=1` 時皆直接301至精確短網址，query未保留。`/mt2/` 下隨機路徑、`/mt2/extra`、無尾斜線`/mt2`仍404；第一條路徑的相鄰檔名與suffix仍404。前次明確指定的 `/mt2/archives/200911/240209.php` 維持其獨立精確轉址。
+
+舊址快照由52條active mapping／93路徑增至54條／95路徑；95個路徑的HTTP及HTTPS共190個direct GET Location全部符合快照，另4個query測試及6個未指定404控制通過。為使快照忠實記錄實際HTTP Location，兩條既有根網域目的地 `https://app.abiting.cc`、`https://list.abitingpokedex.com` 的Cloudflare回應會自動補上尾斜線，因此只在快照中記錄實際Location尾斜線，未修改其Cloudflare規則。`npm run build`、`npm run check`均通過；生成HTTP／HTTPS各95筆的獨立舊址子圖，canonical文章sitemap仍161筆、robots仍未引用舊址sitemap。正式站Pages部署驗收待推送與workflow完成後補記。

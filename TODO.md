@@ -424,3 +424,10 @@ Tremors完成證據：正文731字、六段與4個原文來源；既有140篇obj
 - [x] 來源新增前不存在。既有Bulk list由41增至42筆，原41個item IDs保留；account Bulk ruleset仍1條/version 1，zone Dynamic ruleset仍10條/version 10。相鄰`240209x.php`、suffix `/extra`、相鄰`240208.php`在HTTPS皆真404；HTTP控制路徑只經原有HTTPS upgrade後回404。既有Joy文章與`benders.gif`規則回歸正常；Cloudflare OAuth維持authenticated，未登出／撤銷。
 - [x] 更新舊301 sitemap快照為52條Cloudflare redirect規則、93個已知舊路徑；HTTP及HTTPS共186次非跟隨GET全部回301且Location符合快照。保留`/hackedpage2/`已知41個歷史子路徑，不擴張未指定路徑。`npm run build`／`npm run check`通過，產生HTTP／HTTPS各93筆的舊址XML；正常canonical sitemap仍161筆，robots不引用舊址sitemap。
 - [x] commit `aec535ceab22feeb3884d349986570f38e5e274f` 已推送至既有GitHub `main`；Pages run [47017064688](https://github.com/abiting/marinas-dreams/actions/runs/47017064688) success。正式 sitemap index、HTTP／HTTPS子圖均200且各含93個URL；正式文章sitemap 161筆、robots雜湊與部署前一致。正式子圖與本地dist逐byte一致。
+
+
+## 使用者指定兩條舊址精確301與舊址 sitemap 更新（2026-12-03）
+- [x] 只新增 `10e.org/mt/archives/200503/050219.php` → `https://abiurl.me/TDjwXe`，以及使用者稍後指定的精確路徑 `10e.org/mt2/` → `https://abiurl.me/i2fl61`。兩者均使用 scheme-less Bulk Redirect、301、`include_subdomains:false`、`subpath_matching:false`、`preserve_query_string:false`、`preserve_path_suffix:false`；新 item IDs `d513d9cc7fb5479c9a77bc46e06de689`、`8c98d0b16703448582db8d0d4925d69e`；operations `e6634bd2505345e7bba740764890b647`、`fa28f910588941d1bac28130440f3e3d` 均 completed。既有 Bulk list 由42項增至44項，沒有覆寫既有項目；Cloudflare OAuth保持 authenticated。
+- [x] HTTP／HTTPS與兩來源的 query 測試均直接301至精確指定短網址且不傳query。`/mt2/` 的其他未指定子路徑、無尾斜線變體，以及第一來源的相鄰檔名、suffix均維持404；另一既有 `/mt2/archives/200911/240209.php` 仍導向其原先指定短網址。
+- [x] 舊址快照更新為54條active redirect／95個路徑；95×HTTP／HTTPS共190次Location驗證、4次query測試、6個未指定路徑404控制全部通過。更新 `scripts/check.mjs` 與兩份舊址XML；`npm run build`、`npm run check`通過。canonical sitemap維持161個URL，robots仍不引用舊址sitemap。完整驗收報告：`/home/ubuntu/source-title-audit/legacy-301-direct-verification-2026-12-03-v2.json`、`.csv`。
+- [ ] 推送快照、檢查與生成sitemap至既有GitHub `main`；等待GitHub Pages成功，驗收正式sitemap index、HTTP／HTTPS子圖各95筆及既有404控制後補記run證據。

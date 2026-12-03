@@ -1,7 +1,7 @@
 {
   "version": 1,
   "snapshotDate": "2026-12-03",
-  "ruleCount": 52,
+  "ruleCount": 54,
   "entries": [
     {
       "path": "/flashchiune/chiune.htm",
@@ -239,6 +239,11 @@
       "basis": "Cloudflare enabled 301 rule"
     },
     {
+      "path": "/mt/archives/200503/050219.php",
+      "target": "https://abiurl.me/TDjwXe",
+      "basis": "Cloudflare enabled 301 rule"
+    },
+    {
       "path": "/mt/archives/200508/160103.php",
       "target": "https://10e.org/the-good-the-bad-the-hungry-2019-review/",
       "basis": "Cloudflare enabled 301 rule"
@@ -255,7 +260,7 @@
     },
     {
       "path": "/mt/archives/200603/142154.php",
-      "target": "https://list.abitingpokedex.com",
+      "target": "https://list.abitingpokedex.com/",
       "basis": "Cloudflare enabled 301 rule"
     },
     {
@@ -271,6 +276,11 @@
     {
       "path": "/mt/archives/img2/mitubishi.jpg",
       "target": "https://abiting.cc/wp-content/uploads/2026/10/image0083819.jpg",
+      "basis": "Cloudflare enabled 301 rule"
+    },
+    {
+      "path": "/mt2/",
+      "target": "https://abiurl.me/i2fl61",
       "basis": "Cloudflare enabled 301 rule"
     },
     {
@@ -345,7 +355,7 @@
     },
     {
       "path": "/mt2/archives/200808/170209.php",
-      "target": "https://app.abiting.cc",
+      "target": "https://app.abiting.cc/",
       "basis": "Cloudflare enabled 301 rule"
     },
     {
@@ -469,7 +479,7 @@
       "basis": "Cloudflare enabled 301 rule"
     }
   ],
-  "verifiedAt": "2026-12-03T10:02:18+08:00",
+  "verifiedAt": "2026-12-03T11:16:24+08:00",
   "verifiedProtocols": [
     "http",
     "https"
