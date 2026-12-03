@@ -476,4 +476,5 @@ Cloudflare operations `e6634bd2505345e7bba740764890b647` 與 `fa28f910588941d1ba
 
 由於Cloudflare list API沒有單項PUT，只移除舊目標的單一item，再立即建立相同來源的新目標；未重寫整份list，也沒有改動其他項目。兩條新增item IDs為 `0dbe9861cfbf437bacccb45fdc434fec`、`e52e7e0cdb8d4b11853515cf520e5b47`，共同建立operation `71e8c489400b46e680b7254a9c61b88a` completed。原item `113555bc1df04edcb27b50042869e83e` 由delete operation `fb97283a4d3d46e9833de2953cecda81` 移除，新item `98f07b9983924773b22b4d309a185f85` 由operation `1ad8d0b627d44292a279313a2a22a0ef` 建立並completed。既有Bulk list從44增至46項；Cloudflare OAuth保持authenticated。
 
-舊址快照由54條active mapping／95路徑更新為56條／97路徑。全部97條路徑的HTTP／HTTPS共194個非跟隨GET均直接回傳快照所列Location；三個來源各以HTTP／HTTPS測試query共6次，皆不傳query；12個相鄰、suffix或未指定路徑控制全部404。`npm run build`、`npm run check`通過；正式canonical sitemap仍161筆，robots仍未引用獨立舊址sitemap。正式Pages部署及驗收待推送後補記。
+舊址快照由54條active mapping／95路徑更新為56條／97路徑。全部97條路徑的HTTP／HTTPS共194個非跟隨GET均直接回傳快照所列Location；三個來源各以HTTP／HTTPS測試query共6次，皆不傳query；12個相鄰、suffix或未指定路徑控制全部404。`npm run build`、`npm run check`通過；正式canonical sitemap仍161筆，robots仍未引用獨立舊址sitemap。
+正式部署commit `1e593a0db35bbe4fa407ddf9fcfef420a47f027f` 的GitHub Pages run [47027785762](https://github.com/abiting/marinas-dreams/actions/runs/47027785762) success。正式sitemap index與兩份子圖均200，HTTP／HTTPS各97筆；正式文章sitemap仍161筆，`robots.txt` hash與本地相同。三條來源正式站目標精確，12個未指定路徑控制仍404。GSC未代為提交。
