@@ -431,3 +431,10 @@ Tremors完成證據：正文731字、六段與4個原文來源；既有140篇obj
 - [x] HTTP／HTTPS與兩來源的 query 測試均直接301至精確指定短網址且不傳query。`/mt2/` 的其他未指定子路徑、無尾斜線變體，以及第一來源的相鄰檔名、suffix均維持404；另一既有 `/mt2/archives/200911/240209.php` 仍導向其原先指定短網址。
 - [x] 舊址快照更新為54條active redirect／95個路徑；95×HTTP／HTTPS共190次Location驗證、4次query測試、6個未指定路徑404控制全部通過。更新 `scripts/check.mjs` 與兩份舊址XML；`npm run build`、`npm run check`通過。canonical sitemap維持161個URL，robots仍不引用舊址sitemap。完整驗收報告：`/home/ubuntu/source-title-audit/legacy-301-direct-verification-2026-12-03-v2.json`、`.csv`。
 - [x] commit `84ccd3f90e2cb90f20d71c4aa0c9173d3f77418c` 已推送既有GitHub `main`；Pages run [47026624866](https://github.com/abiting/marinas-dreams/actions/runs/47026624866) success。正式舊址sitemap index與HTTP／HTTPS子圖均200，子圖各95筆；正規文章sitemap仍161筆，robots雜湊與本地相同。正式站兩個新來源直接301到精確目標，未指定`/mt2/`路徑仍404。
+
+
+## 使用者指定兩條新增與一條更新的舊址301（2026-12-03）
+- [x] 新增 `10e.org/mt2/archives/200902/280423.php` → `https://abiurl.me/eDIYZV`、`10e.org/mt2/archives/200806/050241.php` → `https://abiurl.me/OYQ3ws`；將既有 `10e.org/mt2/archives/200912/152304.php` 從原目標改為 `https://abiurl.me/GC6xa0`。三條都精確301，不匹配子網域／suffix，不保留query。
+- [x] 新項目IDs `0dbe9861cfbf437bacccb45fdc434fec`、`e52e7e0cdb8d4b11853515cf520e5b47`，建立operation `71e8c489400b46e680b7254a9c61b88a` completed。舊item `113555bc1df04edcb27b50042869e83e` 以operation `fb97283a4d3d46e9833de2953cecda81` 刪除，更新後item `98f07b9983924773b22b4d309a185f85` 以operation `1ad8d0b627d44292a279313a2a22a0ef` 建立並completed。既有list由44增至46項，其他項目未改。
+- [x] 快照更新為56條active mapping／97個路徑。97×HTTP／HTTPS共194個直接Location、3條來源×2協定共6個query測試、12個未指定路徑404控制全部通過。`npm run build`、`npm run check`通過；舊址HTTP／HTTPS子圖各97筆，正規sitemap仍161筆，robots未引用舊址圖。驗收報告：`/home/ubuntu/source-title-audit/legacy-301-direct-verification-2026-12-03-v3.json`、`.csv`。
+- [ ] 推送快照、檢查與sitemap至既有GitHub `main`，待Pages完成後驗收正式index、兩份97筆子圖及指定301／404，再補run證據。

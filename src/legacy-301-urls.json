@@ -1,7 +1,7 @@
 {
   "version": 1,
   "snapshotDate": "2026-12-03",
-  "ruleCount": 54,
+  "ruleCount": 56,
   "entries": [
     {
       "path": "/flashchiune/chiune.htm",
@@ -349,6 +349,11 @@
       "basis": "Cloudflare enabled 301 rule"
     },
     {
+      "path": "/mt2/archives/200806/050241.php",
+      "target": "https://abiurl.me/OYQ3ws",
+      "basis": "Cloudflare enabled 301 rule"
+    },
+    {
       "path": "/mt2/archives/200807/042305.php",
       "target": "https://10e.org/underwater-2020-review/",
       "basis": "Cloudflare enabled 301 rule"
@@ -366,6 +371,11 @@
     {
       "path": "/mt2/archives/200812/122337.php",
       "target": "https://10e.org/crouching-tiger-review/",
+      "basis": "Cloudflare enabled 301 rule"
+    },
+    {
+      "path": "/mt2/archives/200902/280423.php",
+      "target": "https://abiurl.me/eDIYZV",
       "basis": "Cloudflare enabled 301 rule"
     },
     {
@@ -400,7 +410,7 @@
     },
     {
       "path": "/mt2/archives/200912/152304.php",
-      "target": "https://10e.org/the-crucible-1996-review/",
+      "target": "https://abiurl.me/GC6xa0",
       "basis": "Cloudflare enabled 301 rule"
     },
     {
@@ -479,7 +489,7 @@
       "basis": "Cloudflare enabled 301 rule"
     }
   ],
-  "verifiedAt": "2026-12-03T11:16:24+08:00",
+  "verifiedAt": "2026-12-03T11:26:15+08:00",
   "verifiedProtocols": [
     "http",
     "https"
