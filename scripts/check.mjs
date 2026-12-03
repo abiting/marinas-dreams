@@ -796,9 +796,12 @@ assert.ok(!fs.readFileSync('assets/main.js', 'utf8').includes('Link copied'));
 if (origin === 'https://10e.org' && !basePath) {
   const legacy = JSON.parse(fs.readFileSync('src/legacy-301-urls.json', 'utf8'));
   assert.equal(legacy.version, 1);
-  assert.equal(legacy.ruleCount, 51);
-  assert.equal(legacy.entries.length, 92);
-  assert.equal(new Set(legacy.entries.map(entry => entry.path)).size, 92);
+  assert.equal(legacy.ruleCount, 52);
+  assert.equal(legacy.entries.length, 93);
+  assert.equal(new Set(legacy.entries.map(entry => entry.path)).size, 93);
+  const requestedLegacyRedirect = legacy.entries.find(entry => entry.path === '/mt2/archives/200911/240209.php');
+  assert.equal(requestedLegacyRedirect?.target, 'https://abiurl.me/eRSkfX');
+  assert.equal(requestedLegacyRedirect?.basis, 'Cloudflare enabled 301 rule');
   assert.deepEqual(legacy.verifiedProtocols, ['http', 'https']);
   assert.ok(!Number.isNaN(Date.parse(legacy.verifiedAt)));
   const legacyIndex = fs.readFileSync('dist/legacy-301-sitemap.xml', 'utf8');
@@ -819,6 +822,6 @@ if (origin === 'https://10e.org' && !basePath) {
   }
   assert.ok(!manifest.routes.some(route => route.path.includes('legacy-301-sitemap')), 'Sitemaps are documents, not content routes');
   assert.ok(!fs.readFileSync('dist/robots.txt', 'utf8').includes('legacy-301-sitemap'));
-  console.log('PASS separate legacy 301 sitemap index / 92 HTTP URLs / 92 HTTPS URLs; canonical sitemap unchanged');
+  console.log('PASS separate legacy 301 sitemap index / 93 HTTP URLs / 93 HTTPS URLs; canonical sitemap unchanged');
 }
 console.log(`PASS ${content.reviews.length} Japanese reviews / ${content.reviews.length * 6} paragraphs, ${content.reviews.length + 3} routes, including the Japanese anime and researched European film collections, earlier series, article-end banner, SEO and shared author.`);

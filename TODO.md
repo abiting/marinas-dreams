@@ -417,3 +417,10 @@ Tremors完成證據：正文731字、六段與4個原文來源；既有140篇obj
 - [x] 只append一篇，保護既有157篇內容、文章URL與來源／SEO；新文章使用實際發布日，首屏日文／canonical／OG／Twitter／Article／Person／正式sitemap／manifest完整，158篇／161路由。建置驗證後部署并驗收正式200。保留獨立舊301 sitemap、所有Cloudflare規則及OAuth；本次沒有使用者指定舊URL，不新增任何301。
 
 完成證據：內容commit3a7e02657f6d393bc74ac89636e8aa07e71d3808／Pages42794619974 success；正式新頁https://10e.org/bang-dream-ave-mujica-prima-aurora-2026-review/回200，785字／6段、4原文heading來源、指定前半精彩但冗長／後半詰め込み與起承転結ぎこちない均保留，Googlebot／Twitterbot與canonical／Article／161路由／sitemap／robots驗收PASS。原157篇JSON／HTML及3份舊301 XML逐byte原樣，無新增轉址或Cloudflare操作。
+
+
+## 指定舊文章URL精確301與舊址 sitemap 更新（2026-12-03）
+- [x] 將 `10e.org/mt2/archives/200911/240209.php` 以 scheme-less exact Bulk Redirect 301 至使用者指定的 `https://abiurl.me/eRSkfX`；item `f2e92619d02a4406ad4d45d3ee54adf5`，operation `4de45d2fdfbb481b8867c293c3323a7d` completed。`include_subdomains:false`、`subpath_matching:false`、`preserve_query_string:false`、`preserve_path_suffix:false`。HTTP／HTTPS及兩協定的`?probe=1`均直接301到精確短網址且不傳query；短網址當時301至AFPBB文章並最終回200。
+- [x] 來源新增前不存在。既有Bulk list由41增至42筆，原41個item IDs保留；account Bulk ruleset仍1條/version 1，zone Dynamic ruleset仍10條/version 10。相鄰`240209x.php`、suffix `/extra`、相鄰`240208.php`在HTTPS皆真404；HTTP控制路徑只經原有HTTPS upgrade後回404。既有Joy文章與`benders.gif`規則回歸正常；Cloudflare OAuth維持authenticated，未登出／撤銷。
+- [x] 更新舊301 sitemap快照為52條Cloudflare redirect規則、93個已知舊路徑；HTTP及HTTPS共186次非跟隨GET全部回301且Location符合快照。保留`/hackedpage2/`已知41個歷史子路徑，不擴張未指定路徑。`npm run build`／`npm run check`通過，產生HTTP／HTTPS各93筆的舊址XML；正常canonical sitemap仍161筆，robots不引用舊址sitemap。
+- [ ] 將變更推送到既有GitHub `main`，等待GitHub Pages成功後驗收正式舊址 sitemap index與兩份子圖；再補部署run證據。

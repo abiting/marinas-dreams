@@ -450,3 +450,12 @@ Google官方site-move-with-url-changes的Monitor traffic段允許提交舊URL si
 Ave Mujica定稿：785字／6段、2個正文H2、4筆已查讀原文heading來源；title59字／description111字，5個中長尾關鍵字。正式name／originalTitle為BanG Dream! Ave Mujica prima aurora、2026年新作，日本2026年10月16日公開、柿本広大導演；edition不填有差異的56／58分鐘。新增音楽アニメーション映画ノート，不動固定日本動漫五選。正文明確保留「前半の舞台劇は、とても見応えがある」「前半の舞台劇は冗長」「後半は逆に、展開を詰め込みすぎ」「起承転結がぎこちない」，並提出縮緊舞臺段落、將時間給後半情感鋪陳的評價；無評分或觀影聲稱。publishedAt／modifiedAt2026-11-10T17:50:55+08:00。本地build/check158篇／161route PASS；原157篇JSON／HTML及src舊301快照／3份舊XML／robots逐byte等同HEAD。本次沒有redirect，正式部署仍待完成。
 
 Ave Mujica影評正式完成：commit3a7e02657f6d393bc74ac89636e8aa07e71d3808／Pages42794619974 success；正式新頁https://10e.org/bang-dream-ave-mujica-prima-aurora-2026-review/200，六段785字与指定前半舞臺劇精彩但太長／後半過度塞劇情、起承転結生硬均保留。普通讀取／Googlebot／Twitterbot、四原文來源／canonical／OG／Article／161route／sitemap／robots均PASS；158篇、原157篇JSON與HTML、舊301 XML及規則保留。本次無指定舊URL所以不新增301，TODO兩項於正式公開後勾選完成。
+
+
+## 指定舊網址 301 與舊址 sitemap 快照更新（2026-12-03）
+
+僅依使用者明確指定，將 `10e.org/mt2/archives/200911/240209.php` 精確導向 `https://abiurl.me/eRSkfX`。設定加入既有 account Bulk Redirect list，不新增list、不改Bulk entrypoint rule或zone Dynamic rules；來源scheme-less以匹配HTTP／HTTPS，狀態301，不匹配子網域、不匹配子路徑／suffix、不保留query。此為唯一新增來源，其他未指定失效路徑仍應回真正404（HTTP若先經既有升級至HTTPS，HTTPS端仍404）。
+
+Cloudflare操作 `4de45d2fdfbb481b8867c293c3323a7d` completed，新item `f2e92619d02a4406ad4d45d3ee54adf5`。即時讀回確認list 42項且前41項保留，Bulk ruleset 1/version 1與Dynamic ruleset 10/version 10不變。使用者指定目標可達；HTTP／HTTPS與帶query均direct 301到精確短網址；相鄰、suffix與未指定路徑驗收404，舊Joy及benders規則回歸通過。Cloudflare OAuth保留authenticated。
+
+因既有舊址sitemap維護規範要求新增規則時同步更新，快照由51條active mapping／92路徑更新為52條／93路徑；HTTP與HTTPS各93筆，186個非跟隨GET全數301。正式文章canonical sitemap保持161筆，robots未加入舊址sitemap。新快照建置與`npm run check`通過；`10e.org`正式站部署驗收待GitHub Pages工作流完成後補記。

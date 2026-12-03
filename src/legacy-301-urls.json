@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "snapshotDate": "2026-11-10",
-  "ruleCount": 51,
+  "snapshotDate": "2026-12-03",
+  "ruleCount": 52,
   "entries": [
     {
       "path": "/flashchiune/chiune.htm",
@@ -379,6 +379,11 @@
       "basis": "Cloudflare enabled 301 rule"
     },
     {
+      "path": "/mt2/archives/200911/240209.php",
+      "target": "https://abiurl.me/eRSkfX",
+      "basis": "Cloudflare enabled 301 rule"
+    },
+    {
       "path": "/mt2/archives/200911/250337.php",
       "target": "https://10e.org/chaos-the-manson-murders-2025-review/",
       "basis": "Cloudflare enabled 301 rule"
@@ -464,10 +469,10 @@
       "basis": "Cloudflare enabled 301 rule"
     }
   ],
-  "verifiedAt": "2026-11-10T11:52:09+08:00",
+  "verifiedAt": "2026-12-03T10:02:18+08:00",
   "verifiedProtocols": [
     "http",
     "https"
   ],
-  "candidateSha256": "cc3ad2deec3b0c4e162fff5f50bdcc189fa6a2915fd38a1f89c3300312b21173"
+  "candidateSha256": "1e095676e60a880345d5fdaafb52061f2f96ea66c27c91fd95e2e3facbc49d2b"
 }
