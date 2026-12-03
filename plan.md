@@ -458,4 +458,5 @@ Ave Mujica影評正式完成：commit3a7e02657f6d393bc74ac89636e8aa07e71d3808／
 
 Cloudflare操作 `4de45d2fdfbb481b8867c293c3323a7d` completed，新item `f2e92619d02a4406ad4d45d3ee54adf5`。即時讀回確認list 42項且前41項保留，Bulk ruleset 1/version 1與Dynamic ruleset 10/version 10不變。使用者指定目標可達；HTTP／HTTPS與帶query均direct 301到精確短網址；相鄰、suffix與未指定路徑驗收404，舊Joy及benders規則回歸通過。Cloudflare OAuth保留authenticated。
 
-因既有舊址sitemap維護規範要求新增規則時同步更新，快照由51條active mapping／92路徑更新為52條／93路徑；HTTP與HTTPS各93筆，186個非跟隨GET全數301。正式文章canonical sitemap保持161筆，robots未加入舊址sitemap。新快照建置與`npm run check`通過；`10e.org`正式站部署驗收待GitHub Pages工作流完成後補記。
+因既有舊址sitemap維護規範要求新增規則時同步更新，快照由51條active mapping／92路徑更新為52條／93路徑；HTTP與HTTPS各93筆，186個非跟隨GET全數301。正式文章canonical sitemap保持161筆，robots未加入舊址sitemap。新快照建置與`npm run check`通過；正式站部署驗收結果見下。
+正式部署commit `aec535ceab22feeb3884d349986570f38e5e274f` 的GitHub Pages run [47017064688](https://github.com/abiting/marinas-dreams/actions/runs/47017064688) success。正式 sitemap index與HTTP／HTTPS子圖均回200；兩份子圖各含93個URL並與本地建置逐byte一致。正式canonical sitemap仍161筆，且與部署前SHA-256相同；`robots.txt`仍只引用正式sitemap，內容hash亦與部署前相同。GSC未代為提交。
